@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { LANGUAGES, PROVINCES } from "@/lib/prompts";
+import { LANGUAGES, PROVINCES, SAMPLES } from "@/lib/prompts";
 import { strings } from "@/lib/strings";
 
 type Claim = {
@@ -82,7 +82,7 @@ export default function Home() {
   const tx = strings(lang);
   const dir = rtl ? "rtl" : "ltr";
 
-  async function analyze(file?: File) {
+  async function analyze(file?: File, sampleId = "sunlife") {
     if (!lang) return;
     setError(null);
     setLoading(true);
@@ -92,7 +92,7 @@ export default function Home() {
     form.set("lang", lang);
     form.set("province", province);
     if (file) form.set("file", file);
-    else form.set("sample", "1");
+    else form.set("sample", sampleId);
     try {
       const res = await fetch("/api/analyze", { method: "POST", body: form });
       const data = await res.json();
@@ -234,9 +234,16 @@ export default function Home() {
             <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => e.target.files?.[0] && analyze(e.target.files[0])} />
             <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden onChange={(e) => e.target.files?.[0] && analyze(e.target.files[0])} />
 
-            <button onClick={() => analyze()} className="mt-6 w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-700 hover:bg-slate-50">
-              {tx.trySample}
-            </button>
+            <div className="mt-6 rounded-xl border border-slate-300 bg-white p-3">
+              <div className="text-sm font-medium text-slate-700">{tx.trySample}</div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {Object.entries(SAMPLES).map(([id, s]) => (
+                  <button key={id} onClick={() => analyze(undefined, id)} className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50">
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+            </div>
             <p className="mt-4 text-xs text-slate-500">
               {tx.privacy}
             </p>

@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { claude, MODEL, parseJson } from "@/lib/claude";
-import { analyzePrompt, SAMPLE_EOB } from "@/lib/prompts";
+import { analyzePrompt, SAMPLES } from "@/lib/prompts";
 
 export const maxDuration = 60;
 
@@ -13,11 +13,14 @@ export async function POST(req: Request) {
     const lang = String(form.get("lang") ?? "en");
     const province = String(form.get("province") ?? "ON");
     const file = form.get("file");
-    const useSample = form.get("sample") === "1";
+    const sampleParam = form.get("sample");
+    const sampleId = sampleParam === "1" ? "sunlife" : sampleParam ? String(sampleParam) : null;
 
     let doc: Anthropic.ContentBlockParam;
-    if (useSample) {
-      doc = { type: "text", text: `DOCUMENT:\n${SAMPLE_EOB}` };
+    if (sampleId) {
+      const sample = Object.hasOwn(SAMPLES, sampleId) ? SAMPLES[sampleId] : undefined;
+      if (!sample) return Response.json({ error: `Unknown sample "${sampleId}".` }, { status: 400 });
+      doc = { type: "text", text: `DOCUMENT:\n${sample.text}` };
     } else if (file instanceof File) {
       if (file.size > 10 * 1024 * 1024) return Response.json({ error: "File is too large (max 10 MB)." }, { status: 400 });
       const data = Buffer.from(await file.arrayBuffer()).toString("base64");

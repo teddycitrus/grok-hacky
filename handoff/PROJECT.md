@@ -57,7 +57,7 @@ flowchart LR
 
 ### Request flow
 
-1. **Analyze.** `page.tsx` sends `FormData { file | sample=1, lang, province }` to `POST /api/analyze`. The route sends Claude the document (as an `image` or `document` block; `sample=1` uses `SAMPLE_EOB` text instead) plus `analyzePrompt(lang, province)`. Claude returns one JSON object, which `parseJson` pulls out of the reply. The route returns it unchanged.
+1. **Analyze.** `page.tsx` sends `FormData { file | sample=<id>, lang, province }` to `POST /api/analyze`. The route sends Claude the document (as an `image` or `document` block; `sample=<id>` uses that entry of `SAMPLES` text instead, `sample=1` maps to `sunlife`, unknown id returns 400) plus `analyzePrompt(lang, province)`. Claude returns one JSON object, which `parseJson` pulls out of the reply. The route returns it unchanged.
 2. **Appeal.** "Fight this" sends `{ lang, province, claim, insurer, patientName, memberId }` to `POST /api/appeal`. The route sends Claude `appealPrompt(lang, province)` plus the claim and returns the parsed JSON.
 3. **Errors.** Routes return `{ error: string }` with a 4xx/5xx status; the page shows it in a red banner.
 
@@ -130,7 +130,7 @@ Open; claim an item in your status file before starting:
 | Deploy to Vercel | Root `claimwise/`, set `ANTHROPIC_API_KEY` | jkaral |
 | Translated UI labels | Buttons and headings are English only; add a strings table per language in a new `lib/strings.ts` | teddycitrus |
 | PDF export of the appeal letter | Currently copy or download as `.txt` | teddycitrus |
-| More sample statements | e.g. an IFHP refugee claim, a UHIP student denial, a RAMQ statement in French; add to `lib/prompts.ts` with a picker | either |
+| More sample statements | Done (2026-11-30): `SAMPLES` in `lib/prompts.ts` (sunlife, ifhp, uhip, ramq) with a picker in `page.tsx` | done |
 | Streaming / faster feel | Stream the analysis so text appears progressively | jkaral (touches the Claude call) |
 | Pitch deck and demo script | 2-3 minute story: newcomer, confusing statement, photo, explanation, appeal | either |
 
