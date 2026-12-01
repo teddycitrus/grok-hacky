@@ -80,3 +80,7 @@ Rules agents always apply (full version in `AGENTS.md`):
 Just start your agent in the repo and give it the task. It pulls, reads the other side's status, does the work, updates your status file and pushes, per `AGENTS.md`. If an agent ever skips that, start with "read AGENTS.md first".
 
 To share an idea, tell your agent to add it to `handoff/ideas/`. To ask the other side for something, have it go under "Need from the other side" in your status file.
+
+## What we're building
+
+**Claimwise** (in `claimwise/`): a web app that explains Canadian health insurance statements to newcomers in their own language and writes appeal letters for denied claims. Read [`handoff/PROJECT.md`](handoff/PROJECT.md) before working on the code. It covers the goal, architecture, data contracts, file ownership, secrets handling and the open work list.
