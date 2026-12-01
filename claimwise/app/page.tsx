@@ -187,6 +187,7 @@ export default function Home() {
                 <button
                   key={code}
                   onClick={() => setLang(code)}
+                  dir={l.rtl ? "rtl" : "ltr"}
                   className="rounded-2xl bg-surface p-4 text-start transition hover:bg-field active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <div className="text-xl font-semibold" dir={l.rtl ? "rtl" : "ltr"}>{l.nativeName}</div>
