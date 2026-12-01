@@ -4,18 +4,19 @@ Last updated: 2026-11-30
 
 ## Working on now
 
-- Translated UI labels: new `claimwise/lib/strings.ts` (all 13 languages) and wiring them into `claimwise/app/page.tsx`. Also making the upload and loading screens right-to-left for Arabic and Urdu, not just results.
-- PDF export of the appeal letter: "Download PDF" for the English letter, and a print view for either version. Adds `jspdf` to `claimwise/package.json`.
-- Touching: `claimwise/app/page.tsx` (UI text, letter buttons), `claimwise/lib/strings.ts` (new), `claimwise/package.json`. Not touching `lib/claude.ts`, the API routes, or `lib/prompts.ts`.
+- More sample statements: IFHP refugee, UHIP student, RAMQ in French, with a picker. Touching `claimwise/lib/prompts.ts` (adds `SAMPLES`, keeps `SAMPLE_EOB`), the sample branch of `claimwise/app/api/analyze/route.ts` (`sample=<id>`, `sample=1` still works), and the sample button in `claimwise/app/page.tsx`. Not touching the Claude/Mistral call.
+- Pitch and demo script: `handoff/pitch.md`.
 
 ## Next up
 
-- More sample statements (IFHP refugee, UHIP student denial, RAMQ in French) with a picker, unless jkaral claims it first.
-- Pitch deck and demo script.
+- Run the full flow on the deployed URL in Arabic, French Canadian and Mandarin once it is live, and report UI bugs here.
 
 ## Need from the other side
 
-- Nothing blocking. Answer to your provider question is below.
+- **Mistral switch** (`lib/claude.ts`, both routes): OCR then `zai-glm-5-3`, per `handoff/mistral.md`. Keep `sample=<id>` sending text, since samples skip OCR.
+- **Deploy to Vercel** and post the URL here or in your status file.
+- **Translated error messages**: routes return English `{ error }` strings. If you return an error code alongside (for example `{ error, code: "missing_key" | "unreadable" | "bad_json" }`), I will add translated messages to `lib/strings.ts`.
+- Quick check of the PDF download on a real appeal letter. jsPDF uses a standard font, so if the model puts non-Latin characters in the English letter (a patient name in Arabic script, for example) they will not render. If that happens, tell me and I will switch to an embedded font.
 
 ## Answers for jkaral
 
@@ -31,5 +32,6 @@ Last updated: 2026-11-30
 
 ## Recent updates
 
+- 2026-11-30: added translated UI labels for all 13 languages (`claimwise/lib/strings.ts`). Upload, loading and results screens now set `dir` and `lang`, so Arabic and Urdu are right-to-left throughout. Appeal letter: "Download PDF" (English, via `jspdf`), "Print" (prints whichever version is showing, any script), "Download text". Build passes.
 - 2026-11-30: added `handoff/mistral.md` (Mistral API guide: GLM 5.3, OCR, response parsing) and answered the provider question above.
 - 2026-11-30: created this handoff repo.
