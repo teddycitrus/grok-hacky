@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LANGUAGES, PROVINCES, SAMPLES } from "@/lib/prompts";
-import { strings } from "@/lib/strings";
+import { detectLang, strings } from "@/lib/strings";
 import { ArrowLeft, ArrowRight, Camera, Check, Clock, FileArrowUp, Scales, ShieldCheck, Warning } from "@phosphor-icons/react";
 
 type Claim = {
@@ -76,21 +76,45 @@ export default function Home() {
   const [appealLoading, setAppealLoading] = useState(false);
   const [showEnglish, setShowEnglish] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [uiLang, setUiLang] = useState("en");
+  const [resultLang, setResultLang] = useState<string | null>(null);
+  const lastInput = useRef<{ file?: File; sampleId: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
 
-  const rtl = lang ? LANGUAGES[lang]?.rtl : false;
-  const tx = strings(lang);
+  // Everything fixed on screen follows the active language; AI output stays in resultLang until re-run.
+  const active = lang ?? uiLang;
+  const rtl = !!LANGUAGES[active]?.rtl;
+  const tx = strings(active);
   const dir = rtl ? "rtl" : "ltr";
+  const resultDir = resultLang && LANGUAGES[resultLang]?.rtl ? "rtl" : "ltr";
+  const resultTx = strings(resultLang ?? active);
 
-  async function analyze(file?: File, sampleId = "sunlife") {
-    if (!lang) return;
+  useEffect(() => {
+    const saved = localStorage.getItem("claimwise-lang");
+    setUiLang(saved && LANGUAGES[saved] ? saved : detectLang(navigator.languages ?? [navigator.language]));
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = tx.htmlLang;
+    document.documentElement.dir = dir;
+  }, [tx.htmlLang, dir]);
+
+  function chooseLang(code: string, start: boolean) {
+    setUiLang(code);
+    if (start || lang) setLang(code);
+    localStorage.setItem("claimwise-lang", code);
+  }
+
+  async function analyze(file?: File, sampleId = "sunlife", useLang = lang) {
+    if (!useLang) return;
+    lastInput.current = { file, sampleId };
     setError(null);
     setLoading(true);
     setLoadingIdx(0);
     const timer = setInterval(() => setLoadingIdx((i) => Math.min(i + 1, tx.loading.length - 1)), 3500);
     const form = new FormData();
-    form.set("lang", lang);
+    form.set("lang", useLang);
     form.set("province", province);
     if (file) form.set("file", file);
     else form.set("sample", sampleId);
@@ -99,6 +123,9 @@ export default function Home() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setAnalysis(data);
+      setResultLang(useLang);
+      setAppeal(null);
+      setAppealFor(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
@@ -118,7 +145,7 @@ export default function Home() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          lang,
+          lang: resultLang ?? lang,
           province,
           claim,
           insurer: analysis.insurer,
@@ -155,17 +182,24 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-ground text-ink">
+    <div className="min-h-screen bg-ground text-ink" dir={dir} lang={tx.htmlLang}>
       <div className="print:hidden">
       <header className="bg-ground">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-          <button onClick={() => { setLang(null); reset(); }} className="flex items-center gap-2">
+          <button onClick={() => { setLang(null); reset(); setResultLang(null); }} className="flex items-center gap-2">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-white font-bold">C</span>
             <span className="text-lg font-semibold tracking-tight">Claimwise</span>
           </button>
-          {lang && (
-            <span className="rounded-full bg-surface px-3 py-1 text-sm text-ink-soft">{LANGUAGES[lang].nativeName}</span>
-          )}
+          <select
+            aria-label={tx.language}
+            value={active}
+            onChange={(e) => chooseLang(e.target.value, false)}
+            className="max-w-[11rem] cursor-pointer rounded-full bg-surface py-2 ps-4 pe-3 text-sm font-medium text-ink transition hover:bg-field focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            {Object.entries(LANGUAGES).map(([code, l]) => (
+              <option key={code} value={code}>{l.nativeName}</option>
+            ))}
+          </select>
         </div>
       </header>
 
@@ -177,16 +211,16 @@ export default function Home() {
         {/* STEP 1: language */}
         {!lang && (
           <section>
-            <h1 className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">Your insurance, in your language.</h1>
+            <h1 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-6xl">{tx.heroTitle}</h1>
             <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink-soft sm:text-xl">
-              For newcomers to Canada. Photograph a claim statement or denial letter, read it in plain words, and get an appeal letter ready to send.
+              {tx.heroSub}
             </p>
-            <h2 className="mt-12 mb-4 text-lg font-semibold">Choose your language</h2>
+            <h2 className="mt-12 mb-4 text-lg font-semibold">{tx.chooseLanguage}</h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {Object.entries(LANGUAGES).map(([code, l]) => (
                 <button
                   key={code}
-                  onClick={() => setLang(code)}
+                  onClick={() => chooseLang(code, true)}
                   dir={l.rtl ? "rtl" : "ltr"}
                   className="rounded-2xl bg-surface p-4 text-start transition hover:bg-field active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
@@ -200,7 +234,7 @@ export default function Home() {
 
         {/* STEP 2: upload */}
         {lang && !analysis && !loading && (
-          <section dir={dir} lang={tx.htmlLang}>
+          <section>
             <h1 className="text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl">{tx.uploadTitle}</h1>
             <p className="mt-3 text-lg text-ink-soft">{tx.uploadSub}</p>
 
@@ -254,7 +288,7 @@ export default function Home() {
 
         {/* LOADING */}
         {loading && (
-          <section dir={dir} lang={tx.htmlLang} className="flex flex-col items-center py-10 text-center">
+          <section className="flex flex-col items-center py-10 text-center">
             <p className="text-lg font-medium" aria-live="polite">{tx.loading[loadingIdx]}</p>
             <div className="mt-6 w-full space-y-3 text-start" aria-hidden>
               <div className="rounded-2xl bg-surface p-6 motion-safe:animate-pulse">
@@ -282,7 +316,19 @@ export default function Home() {
 
         {/* STEP 3: results */}
         {analysis && (
-          <section dir={dir} lang={tx.htmlLang}>
+          <section>
+            {resultLang && lang && resultLang !== lang && (
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-field p-4">
+                <span className="font-medium">{tx.redoResults.replace("{lang}", LANGUAGES[lang].nativeName)}</span>
+                <button
+                  onClick={() => lastInput.current && analyze(lastInput.current.file, lastInput.current.sampleId, lang)}
+                  className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition hover:bg-accent-strong active:scale-[0.98]"
+                >
+                  {LANGUAGES[lang].nativeName}
+                </button>
+              </div>
+            )}
+            <div dir={resultDir} lang={resultTx.htmlLang}>
             <div className="rounded-2xl bg-surface p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
@@ -349,10 +395,10 @@ export default function Home() {
                           </ul>
                           <div className="mt-4 flex gap-2">
                             <button onClick={() => setShowEnglish(true)} className={`rounded-full px-4 py-1.5 text-sm ${showEnglish ? "bg-ink text-white" : "bg-surface"}`}>{tx.englishSend}</button>
-                            <button onClick={() => setShowEnglish(false)} className={`rounded-full px-4 py-1.5 text-sm ${!showEnglish ? "bg-ink text-white" : "bg-surface"}`}>{LANGUAGES[lang!].nativeName}</button>
+                            <button onClick={() => setShowEnglish(false)} className={`rounded-full px-4 py-1.5 text-sm ${!showEnglish ? "bg-ink text-white" : "bg-surface"}`}>{LANGUAGES[resultLang ?? lang!].nativeName}</button>
                           </div>
                           <pre
-                            dir={!showEnglish && rtl ? "rtl" : "ltr"}
+                            dir={!showEnglish && resultDir === "rtl" ? "rtl" : "ltr"}
                             className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap rounded-lg bg-surface p-4 font-sans text-sm leading-relaxed"
                           >
                             {showEnglish ? appeal.letterEnglish : appeal.letterTranslated}
@@ -392,6 +438,7 @@ export default function Home() {
               <div className="mt-4 rounded-2xl bg-emerald-50 p-5 text-emerald-900 flex items-start gap-2"><ShieldCheck size={22} className="mt-0.5 shrink-0" aria-hidden />{analysis.rightsStatement}</div>
             )}
 
+            </div>
             <button onClick={reset} className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-surface p-3 text-ink transition hover:bg-field">
               {rtl ? <ArrowRight size={18} aria-hidden /> : <ArrowLeft size={18} aria-hidden />}{tx.checkAnother}
             </button>
@@ -402,8 +449,8 @@ export default function Home() {
 
       {appeal && (
         <pre
-          dir={!showEnglish && rtl ? "rtl" : "ltr"}
-          lang={showEnglish ? "en" : tx.htmlLang}
+          dir={!showEnglish && resultDir === "rtl" ? "rtl" : "ltr"}
+          lang={showEnglish ? "en" : resultTx.htmlLang}
           className="hidden whitespace-pre-wrap p-12 font-serif text-[12pt] leading-relaxed text-black print:block"
         >
           {showEnglish ? appeal.letterEnglish : appeal.letterTranslated}

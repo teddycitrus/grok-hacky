@@ -3,6 +3,11 @@
 
 export type Strings = {
   htmlLang: string;
+  heroTitle: string;
+  heroSub: string;
+  chooseLanguage: string;
+  language: string;
+  redoResults: string;
   uploadTitle: string;
   uploadSub: string;
   province: string;
@@ -33,6 +38,11 @@ export type Strings = {
 
 const en: Strings = {
   htmlLang: "en",
+  heroTitle: "Your insurance, in your language.",
+  heroSub: "For newcomers to Canada. Photograph a claim statement or denial letter, read it in plain words, and get an appeal letter ready to send.",
+  chooseLanguage: "Choose your language",
+  language: "Language",
+  redoResults: "Show these results in {lang}",
   uploadTitle: "Add your insurance document",
   uploadSub: "A photo or PDF of an Explanation of Benefits, claim statement, or denial letter.",
   province: "Province",
@@ -65,6 +75,11 @@ export const STRINGS: Record<string, Strings> = {
   en,
   fr_ca: {
     htmlLang: "fr-CA",
+    heroTitle: "Votre assurance, dans votre langue.",
+    heroSub: "Pour les nouveaux arrivants au Canada. Photographiez un relevé de réclamation ou une lettre de refus, lisez-le en mots simples et obtenez une lettre d'appel prête à envoyer.",
+    chooseLanguage: "Choisissez votre langue",
+    language: "Langue",
+    redoResults: "Afficher ces résultats en {lang}",
     uploadTitle: "Ajoutez votre document d'assurance",
     uploadSub: "Une photo ou un PDF d'un relevé de prestations, d'un relevé de réclamation ou d'une lettre de refus.",
     province: "Province",
@@ -94,6 +109,11 @@ export const STRINGS: Record<string, Strings> = {
   },
   pa: {
     htmlLang: "pa",
+    heroTitle: "ਤੁਹਾਡਾ ਬੀਮਾ, ਤੁਹਾਡੀ ਭਾਸ਼ਾ ਵਿੱਚ।",
+    heroSub: "ਕੈਨੇਡਾ ਵਿੱਚ ਨਵੇਂ ਆਏ ਲੋਕਾਂ ਲਈ। ਕਲੇਮ ਸਟੇਟਮੈਂਟ ਜਾਂ ਇਨਕਾਰ ਪੱਤਰ ਦੀ ਫ਼ੋਟੋ ਖਿੱਚੋ, ਇਸਨੂੰ ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਪੜ੍ਹੋ, ਅਤੇ ਭੇਜਣ ਲਈ ਤਿਆਰ ਅਪੀਲ ਪੱਤਰ ਲਵੋ।",
+    chooseLanguage: "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ",
+    language: "ਭਾਸ਼ਾ",
+    redoResults: "ਇਹ ਨਤੀਜੇ {lang} ਵਿੱਚ ਵੇਖੋ",
     uploadTitle: "ਆਪਣਾ ਬੀਮਾ ਦਸਤਾਵੇਜ਼ ਸ਼ਾਮਲ ਕਰੋ",
     uploadSub: "ਐਕਸਪਲੇਨੇਸ਼ਨ ਆਫ਼ ਬੈਨੀਫ਼ਿਟਸ, ਕਲੇਮ ਸਟੇਟਮੈਂਟ ਜਾਂ ਇਨਕਾਰ ਪੱਤਰ ਦੀ ਫ਼ੋਟੋ ਜਾਂ PDF।",
     province: "ਸੂਬਾ",
@@ -123,6 +143,11 @@ export const STRINGS: Record<string, Strings> = {
   },
   hi: {
     htmlLang: "hi",
+    heroTitle: "आपका बीमा, आपकी भाषा में।",
+    heroSub: "कनाडा में नए आए लोगों के लिए। क्लेम स्टेटमेंट या अस्वीकृति पत्र की फ़ोटो लें, उसे आसान शब्दों में पढ़ें, और भेजने के लिए तैयार अपील पत्र पाएँ।",
+    chooseLanguage: "अपनी भाषा चुनें",
+    language: "भाषा",
+    redoResults: "ये नतीजे {lang} में दिखाएँ",
     uploadTitle: "अपना बीमा दस्तावेज़ जोड़ें",
     uploadSub: "एक्सप्लेनेशन ऑफ़ बेनिफ़िट्स, क्लेम स्टेटमेंट या अस्वीकृति पत्र की फ़ोटो या PDF।",
     province: "प्रांत",
@@ -152,6 +177,11 @@ export const STRINGS: Record<string, Strings> = {
   },
   zh: {
     htmlLang: "zh-Hans",
+    heroTitle: "您的保险，用您的语言。",
+    heroSub: "为刚到加拿大的新移民而设。拍下理赔单或拒赔信，用浅显的语言读懂它，并获得一封可直接寄出的申诉信。",
+    chooseLanguage: "选择您的语言",
+    language: "语言",
+    redoResults: "用{lang}显示这些结果",
     uploadTitle: "添加您的保险文件",
     uploadSub: "理赔说明（EOB）、理赔单或拒赔信的照片或 PDF。",
     province: "省份",
@@ -181,6 +211,11 @@ export const STRINGS: Record<string, Strings> = {
   },
   yue: {
     htmlLang: "yue-Hant",
+    heroTitle: "你嘅保險，用你嘅語言。",
+    heroSub: "為啱嚟加拿大嘅新移民而設。影低索償單或拒賠信，用淺白語言睇明白，再攞一封寄得出嘅上訴信。",
+    chooseLanguage: "揀你嘅語言",
+    language: "語言",
+    redoResults: "用{lang}顯示呢啲結果",
     uploadTitle: "加入你嘅保險文件",
     uploadSub: "理賠說明（EOB）、索償單或拒賠信嘅相片或 PDF。",
     province: "省份",
@@ -210,6 +245,11 @@ export const STRINGS: Record<string, Strings> = {
   },
   tl: {
     htmlLang: "tl",
+    heroTitle: "Ang iyong insurance, sa iyong wika.",
+    heroSub: "Para sa mga bagong dating sa Canada. Kunan ng litrato ang claim statement o sulat ng pagtanggi, basahin ito sa simpleng salita, at kumuha ng sulat ng apela na handang ipadala.",
+    chooseLanguage: "Piliin ang iyong wika",
+    language: "Wika",
+    redoResults: "Ipakita ang mga resulta sa {lang}",
     uploadTitle: "Idagdag ang iyong dokumento ng insurance",
     uploadSub: "Litrato o PDF ng Explanation of Benefits, claim statement, o sulat ng pagtanggi.",
     province: "Probinsya",
@@ -239,6 +279,11 @@ export const STRINGS: Record<string, Strings> = {
   },
   ar: {
     htmlLang: "ar",
+    heroTitle: "تأمينك، بلغتك.",
+    heroSub: "للقادمين الجدد إلى كندا. صوّر كشف المطالبة أو خطاب الرفض، واقرأه بكلمات بسيطة، واحصل على خطاب اعتراض جاهز للإرسال.",
+    chooseLanguage: "اختر لغتك",
+    language: "اللغة",
+    redoResults: "اعرض هذه النتائج بـ{lang}",
     uploadTitle: "أضف مستند التأمين الخاص بك",
     uploadSub: "صورة أو ملف PDF لبيان شرح المزايا أو كشف المطالبة أو خطاب الرفض.",
     province: "المقاطعة",
@@ -268,6 +313,11 @@ export const STRINGS: Record<string, Strings> = {
   },
   es: {
     htmlLang: "es",
+    heroTitle: "Tu seguro, en tu idioma.",
+    heroSub: "Para recién llegados a Canadá. Toma una foto de un estado de reclamación o una carta de rechazo, léelo en palabras sencillas y obtén una carta de apelación lista para enviar.",
+    chooseLanguage: "Elige tu idioma",
+    language: "Idioma",
+    redoResults: "Ver estos resultados en {lang}",
     uploadTitle: "Agrega tu documento del seguro",
     uploadSub: "Una foto o PDF de una explicación de beneficios, un estado de reclamación o una carta de rechazo.",
     province: "Provincia",
@@ -297,6 +347,11 @@ export const STRINGS: Record<string, Strings> = {
   },
   ta: {
     htmlLang: "ta",
+    heroTitle: "உங்கள் காப்பீடு, உங்கள் மொழியில்.",
+    heroSub: "கனடாவிற்குப் புதிதாக வந்தவர்களுக்காக. கோரிக்கை அறிக்கை அல்லது நிராகரிப்புக் கடிதத்தைப் புகைப்படம் எடுத்து, எளிய சொற்களில் படித்து, அனுப்பத் தயாரான மேல்முறையீட்டுக் கடிதத்தைப் பெறுங்கள்.",
+    chooseLanguage: "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
+    language: "மொழி",
+    redoResults: "இந்த முடிவுகளை {lang} இல் காட்டு",
     uploadTitle: "உங்கள் காப்பீட்டு ஆவணத்தைச் சேர்க்கவும்",
     uploadSub: "நன்மைகள் விளக்க அறிக்கை, கோரிக்கை அறிக்கை அல்லது நிராகரிப்புக் கடிதத்தின் புகைப்படம் அல்லது PDF.",
     province: "மாகாணம்",
@@ -326,6 +381,11 @@ export const STRINGS: Record<string, Strings> = {
   },
   ur: {
     htmlLang: "ur",
+    heroTitle: "آپ کی انشورنس، آپ کی زبان میں۔",
+    heroSub: "کینیڈا میں نئے آنے والوں کے لیے۔ کلیم اسٹیٹمنٹ یا مسترد کرنے کے خط کی تصویر لیں، اسے آسان الفاظ میں پڑھیں، اور بھیجنے کے لیے تیار اپیل خط حاصل کریں۔",
+    chooseLanguage: "اپنی زبان منتخب کریں",
+    language: "زبان",
+    redoResults: "یہ نتائج {lang} میں دکھائیں",
     uploadTitle: "اپنی انشورنس کی دستاویز شامل کریں",
     uploadSub: "ایکسپلینیشن آف بینیفٹس، کلیم اسٹیٹمنٹ یا مسترد کرنے کے خط کی تصویر یا PDF۔",
     province: "صوبہ",
@@ -355,6 +415,11 @@ export const STRINGS: Record<string, Strings> = {
   },
   uk: {
     htmlLang: "uk",
+    heroTitle: "Ваша страховка вашою мовою.",
+    heroSub: "Для новоприбулих до Канади. Сфотографуйте виписку за претензією чи лист про відмову, прочитайте її простими словами й отримайте готовий до надсилання лист-скаргу.",
+    chooseLanguage: "Оберіть свою мову",
+    language: "Мова",
+    redoResults: "Показати ці результати мовою: {lang}",
     uploadTitle: "Додайте свій страховий документ",
     uploadSub: "Фото або PDF пояснення виплат, виписки за претензією чи листа про відмову.",
     province: "Провінція",
@@ -384,6 +449,11 @@ export const STRINGS: Record<string, Strings> = {
   },
   vi: {
     htmlLang: "vi",
+    heroTitle: "Bảo hiểm của bạn, bằng ngôn ngữ của bạn.",
+    heroSub: "Dành cho người mới đến Canada. Chụp ảnh bảng kê yêu cầu bồi hoàn hoặc thư từ chối, đọc bằng lời dễ hiểu và nhận thư khiếu nại sẵn sàng để gửi.",
+    chooseLanguage: "Chọn ngôn ngữ của bạn",
+    language: "Ngôn ngữ",
+    redoResults: "Hiển thị kết quả này bằng {lang}",
     uploadTitle: "Thêm giấy tờ bảo hiểm của bạn",
     uploadSub: "Ảnh chụp hoặc PDF của bản giải thích quyền lợi, bảng kê yêu cầu bồi hoàn hoặc thư từ chối.",
     province: "Tỉnh bang",
@@ -412,6 +482,20 @@ export const STRINGS: Record<string, Strings> = {
     checkAnother: "Kiểm tra giấy tờ khác",
   },
 };
+
+// Map a browser locale (navigator.languages) to one of our language codes.
+export function detectLang(locales: readonly string[]): string {
+  for (const raw of locales) {
+    const l = raw.toLowerCase();
+    if (l.startsWith("zh")) return /-(tw|hk|mo|hant)/.test(l) ? "yue" : "zh";
+    if (l.startsWith("yue")) return "yue";
+    if (l.startsWith("fr")) return "fr_ca";
+    if (l.startsWith("fil")) return "tl";
+    const base = l.split("-")[0];
+    if (base in STRINGS) return base;
+  }
+  return "en";
+}
 
 export function strings(lang: string | null): Strings {
   return (lang && STRINGS[lang]) || en;

@@ -4,7 +4,7 @@ Last updated: 2026-11-30
 
 ## Working on now
 
-- Global language switcher: dropdown in the header, all fixed UI text switches instantly from `lib/strings.ts` (no API call), whole page gets `lang`/`dir`, choice remembered in `localStorage`, welcome screen follows the browser language. If results are showing, a "show results in <language>" button re-runs the analysis. Touching `claimwise/app/page.tsx`, `claimwise/lib/strings.ts`. Not touching routes or `lib/claude.ts`.
+- Nothing claimed.
 
 ## Next up
 
@@ -31,6 +31,8 @@ Last updated: 2026-11-30
 
 ## Recent updates
 
+- 2026-11-30: global language switcher. Header dropdown switches every fixed string instantly (welcome screen included, all 13 languages in `lib/strings.ts`), sets `lang`/`dir` on `<html>`, remembers the choice in `localStorage`, and the welcome screen follows the browser language. AI output keeps its own language and direction; switching while results are showing offers "Show these results in X", which re-runs `/api/analyze` with the same file or sample. Appeals use the results' language. Tested in Chrome with a mocked API.
+- 2026-11-30: restyled to a calm palette (sage ground, deep green accent, red only for denied claims and errors), no outlines or shadows, pill buttons. If you see old styles after pulling, delete `claimwise/.next` and rebuild (Turbopack kept stale CSS once).
 - 2026-11-30: UI polish in `claimwise/app/page.tsx`: emojis replaced with Phosphor icons (`@phosphor-icons/react`), spinner replaced with a skeleton of the results layout (pulse respects reduced motion), tactile press states, neutral `slate-50` background, missing amounts show `-`. Build passes.
 - 2026-11-30: added IFHP, UHIP and RAMQ (French) sample statements with a picker (`SAMPLES` in `lib/prompts.ts`, `sample=<id>` in `/api/analyze`; `sample=1` still works). Added `handoff/pitch.md` (demo script, judge Q&A, checklist; items marked [verify] need checking).
 - 2026-11-30: added translated UI labels for all 13 languages (`claimwise/lib/strings.ts`). Upload, loading and results screens now set `dir` and `lang`, so Arabic and Urdu are right-to-left throughout. Appeal letter: "Download PDF" (English, via `jspdf`), "Print" (prints whichever version is showing, any script), "Download text". Build passes.
