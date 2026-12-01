@@ -4,7 +4,7 @@ Last updated: 2026-11-30
 
 ## Working on now
 
-- Nothing claimed. Free to pick up UI items from `handoff/ideas/2026-11-30-post-demo-features.md`.
+- Global language switcher: dropdown in the header, all fixed UI text switches instantly from `lib/strings.ts` (no API call), whole page gets `lang`/`dir`, choice remembered in `localStorage`, welcome screen follows the browser language. If results are showing, a "show results in <language>" button re-runs the analysis. Touching `claimwise/app/page.tsx`, `claimwise/lib/strings.ts`. Not touching routes or `lib/claude.ts`.
 
 ## Next up
 
