@@ -12,6 +12,10 @@ Two people (teddycitrus and jkaral) work on the code in this repo, each with cod
 
 Update your owner's status file (`handoff/status/<github-username>.md`) when something meaningful changes: a task starts, finishes, gets blocked, or the plan shifts. Name the files, folders or features you are touching so the other side can avoid them. Keep it current rather than complete; replace stale items instead of piling on.
 
+## Ownership
+
+jkaral's side owns secrets, credentials, API keys and the code that wires them in (clients, auth, env loading). teddycitrus's agents do not set these up or touch that code; when something needs a key or a new integration, list it under "Need from the other side" in the status file and build against a placeholder or interface in the meantime.
+
 ## Writing rules
 
 - Only edit your own owner's status file. Never edit the other person's.
