@@ -75,17 +75,32 @@ For multi-turn conversations, append the full assistant message, thinking chunks
 
 When streaming (`stream: true`), the early deltas are lists with thinking chunks, and later ones are plain answer text. The stream ends with `data: [DONE]`.
 
+## OpenAI-compatible endpoint
+
+In public preview, Mistral also serves `https://api.mistral.ai/openai/v1/chat/completions`. Point the `openai` SDK at `base_url="https://api.mistral.ai/openai/v1"` with the Mistral key. The docs warn that behavior and supported parameters can change during the preview, so prefer the native endpoint and SDK when in doubt.
+
+## OCR (reading photos and PDFs)
+
+Neither GLM model documents image or PDF input, and Mistral's vision docs list no GLM model. Read documents with OCR first, then reason over the text.
+
+- `POST https://api.mistral.ai/v1/ocr`, model `mistral-ocr-latest` (OCR 4.1; pinned ID `mistral-ocr-4-1`). $4 per 1000 pages.
+- Image: `{"model": "mistral-ocr-latest", "document": {"type": "image_url", "image_url": "data:image/jpeg;base64,<...>"}}`
+- PDF: `{"type": "document_url", "document_url": "<url>"}`. Base64 PDFs as `data:application/pdf;base64,<...>` are not shown in the docs; test it, and if it fails upload the file with the Files API and pass `{"type": "file", "file_id": "..."}`.
+- Response: `pages[]`, each with `markdown`. Join `pages[].markdown` with blank lines to get the document text.
+- SDK: `client.ocr.process({ model, document })` in TypeScript, `client.ocr.process(model=..., document=...)` in Python.
+
 ## Claimwise
 
-`claimwise/lib/claude.ts` currently calls the Anthropic API, and the analyze route sends the uploaded image or PDF straight to the model. The docs list no image or PDF input for `zai-glm-5-3`, so a direct swap will lose document reading. Two options to test:
+`claimwise/lib/claude.ts` calls the Anthropic API today, and `/api/analyze` sends the uploaded image or PDF straight to the model. Recommended switch:
 
-1. Run the upload through Mistral OCR first ($2 to $4 per 1000 pages), then send the extracted text to `zai-glm-5-3`.
-2. Send the document to a model the docs describe as multimodal, `zai-glm-5-3-flash` or DeepSeek V4.1 Flash. These are cheaper but less capable for the reasoning step.
+1. `/api/analyze`: OCR the upload with `mistral-ocr-latest`, then send the text plus `analyzePrompt` to `zai-glm-5-3`, the same way the sample path already sends `SAMPLE_EOB` as text.
+2. `/api/appeal`: text only, so call `zai-glm-5-3` directly.
+3. In the shared JSON helper, keep only `type: "text"` chunks from `message.content` before extracting the JSON.
 
-Option 1 keeps the strongest model on the reasoning. Translation and appeal letters are text only and can move to `zai-glm-5-3` directly.
+Fallback if OCR quality is poor on phone photos: send the image to a documented vision model such as `mistral-large-4-0` to transcribe, then reason with `zai-glm-5-3`.
 
 ## Gotchas
 
-- The docs do not claim OpenAI SDK compatibility. Even if pointing the `openai` client at `https://api.mistral.ai/v1` works for plain chat, it will not parse thinking chunks. Use the `mistralai` SDK.
+- If you use the OpenAI-compatible endpoint, check how thinking content comes back before relying on `message.content` being a string.
 - Not every model accepts every `reasoning_effort` value in the API's enum. For GLM 5.3, only `low`, `high` and `max` are valid.
 - Skip `prompt_mode`. It is older, and the reasoning docs use `reasoning_effort` instead.
