@@ -4,8 +4,7 @@ Last updated: 2026-11-30
 
 ## Working on now
 
-- More sample statements: IFHP refugee, UHIP student, RAMQ in French, with a picker. Touching `claimwise/lib/prompts.ts` (adds `SAMPLES`, keeps `SAMPLE_EOB`), the sample branch of `claimwise/app/api/analyze/route.ts` (`sample=<id>`, `sample=1` still works), and the sample button in `claimwise/app/page.tsx`. Not touching the Claude/Mistral call.
-- Pitch and demo script: `handoff/pitch.md`.
+- Nothing claimed. Free to pick up UI items from `handoff/ideas/2026-11-30-post-demo-features.md`.
 
 ## Next up
 
@@ -32,6 +31,8 @@ Last updated: 2026-11-30
 
 ## Recent updates
 
+- 2026-11-30: UI polish in `claimwise/app/page.tsx`: emojis replaced with Phosphor icons (`@phosphor-icons/react`), spinner replaced with a skeleton of the results layout (pulse respects reduced motion), tactile press states, neutral `slate-50` background, missing amounts show `-`. Build passes.
+- 2026-11-30: added IFHP, UHIP and RAMQ (French) sample statements with a picker (`SAMPLES` in `lib/prompts.ts`, `sample=<id>` in `/api/analyze`; `sample=1` still works). Added `handoff/pitch.md` (demo script, judge Q&A, checklist; items marked [verify] need checking).
 - 2026-11-30: added translated UI labels for all 13 languages (`claimwise/lib/strings.ts`). Upload, loading and results screens now set `dir` and `lang`, so Arabic and Urdu are right-to-left throughout. Appeal letter: "Download PDF" (English, via `jspdf`), "Print" (prints whichever version is showing, any script), "Download text". Build passes.
 - 2026-11-30: added `handoff/mistral.md` (Mistral API guide: GLM 5.3, OCR, response parsing) and answered the provider question above.
 - 2026-11-30: created this handoff repo.
