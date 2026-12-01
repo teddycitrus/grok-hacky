@@ -186,7 +186,7 @@ export default function Home() {
       <div className="print:hidden">
       <header className="bg-ground">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-          <button onClick={() => { setLang(null); reset(); setResultLang(null); }} className="flex items-center gap-2">
+          <button onClick={() => { setLang(null); reset(); setResultLang(null); }} className="-ms-2 flex items-center gap-2 rounded-full py-1 ps-1 pe-3 ring-2 ring-transparent transition hover:ring-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-white font-bold">C</span>
             <span className="text-lg font-semibold tracking-tight">Claimwise</span>
           </button>
@@ -194,7 +194,7 @@ export default function Home() {
             aria-label={tx.language}
             value={active}
             onChange={(e) => chooseLang(e.target.value, false)}
-            className="max-w-[11rem] cursor-pointer rounded-full bg-surface py-2 ps-4 pe-3 text-sm font-medium text-ink transition hover:bg-field focus-visible:outline-2 focus-visible:outline-accent"
+            className="max-w-[11rem] cursor-pointer rounded-full bg-surface py-2 ps-4 pe-3 text-sm font-medium text-ink ring-2 ring-transparent transition hover:ring-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {Object.entries(LANGUAGES).map(([code, l]) => (
               <option key={code} value={code}>{l.nativeName}</option>
@@ -211,7 +211,7 @@ export default function Home() {
         {/* STEP 1: language */}
         {!lang && (
           <section>
-            <h1 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-6xl">{tx.heroTitle}</h1>
+            <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{tx.heroTitle}</h1>
             <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ink-soft sm:text-xl">
               {tx.heroSub}
             </p>
@@ -221,10 +221,9 @@ export default function Home() {
                 <button
                   key={code}
                   onClick={() => chooseLang(code, true)}
-                  dir={l.rtl ? "rtl" : "ltr"}
-                  className="rounded-2xl bg-surface p-4 text-start transition hover:bg-field active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="rounded-2xl bg-surface p-4 text-start active:scale-[0.99] ring-2 ring-transparent transition hover:ring-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <div className="text-xl font-semibold" dir={l.rtl ? "rtl" : "ltr"}>{l.nativeName}</div>
+                  <div className="text-xl font-semibold"><bdi>{l.nativeName}</bdi></div>
                   <div className="text-sm text-ink-soft">{l.label}</div>
                 </button>
               ))}
@@ -235,7 +234,7 @@ export default function Home() {
         {/* STEP 2: upload */}
         {lang && !analysis && !loading && (
           <section>
-            <h1 className="text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl">{tx.uploadTitle}</h1>
+            <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{tx.uploadTitle}</h1>
             <p className="mt-3 text-lg text-ink-soft">{tx.uploadSub}</p>
 
             <label className="mt-6 block text-sm font-medium text-ink-soft">{tx.province}</label>
@@ -252,15 +251,14 @@ export default function Home() {
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <button
                 onClick={() => cameraRef.current?.click()}
-                className="rounded-2xl bg-accent p-6 text-start text-white transition hover:bg-accent-strong active:scale-[0.98]"
+                className="rounded-2xl bg-accent p-6 text-start text-white transition hover:bg-accent-strong ring-4 ring-transparent transition hover:ring-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]"
               >
                 <Camera size={32} weight="regular" aria-hidden />
                 <div className="mt-2 text-lg font-semibold">{tx.takePhoto}</div>
-                <div className="text-sm text-white/85">{tx.useCamera}</div>
               </button>
               <button
                 onClick={() => fileRef.current?.click()}
-                className="rounded-2xl bg-surface p-6 text-start transition hover:bg-field active:scale-[0.98]"
+                className="rounded-2xl bg-surface p-6 text-start ring-2 ring-transparent transition hover:ring-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]"
               >
                 <FileArrowUp size={32} weight="regular" className="text-ink-soft" aria-hidden />
                 <div className="mt-2 text-lg font-semibold">{tx.uploadFile}</div>
@@ -274,7 +272,7 @@ export default function Home() {
               <div className="text-sm font-medium text-ink-soft">{tx.trySample}</div>
               <div className="mt-2 flex flex-wrap gap-2">
                 {Object.entries(SAMPLES).map(([id, s]) => (
-                  <button key={id} onClick={() => analyze(undefined, id)} className="rounded-full bg-surface px-4 py-2 text-sm text-ink transition hover:bg-ground active:scale-[0.98]">
+                  <button key={id} onClick={() => analyze(undefined, id)} className="rounded-full bg-surface px-4 py-2 text-sm text-ink ring-2 ring-transparent transition hover:ring-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]">
                     {s.label}
                   </button>
                 ))}
@@ -322,7 +320,7 @@ export default function Home() {
                 <span className="font-medium">{tx.redoResults.replace("{lang}", LANGUAGES[lang].nativeName)}</span>
                 <button
                   onClick={() => lastInput.current && analyze(lastInput.current.file, lastInput.current.sampleId, lang)}
-                  className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition hover:bg-accent-strong active:scale-[0.98]"
+                  className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition hover:bg-accent-strong ring-4 ring-transparent transition hover:ring-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]"
                 >
                   {LANGUAGES[lang].nativeName}
                 </button>
@@ -382,7 +380,7 @@ export default function Home() {
                         <button
                           onClick={() => fight(c)}
                           disabled={appealLoading}
-                          className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-semibold text-white transition hover:bg-accent-strong active:scale-[0.98] disabled:opacity-50"
+                          className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-semibold text-white transition hover:bg-accent-strong ring-4 ring-transparent transition hover:ring-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98] disabled:opacity-50"
                         >
                           {appealLoading && appealFor === c.id ? tx.writingAppeal : <><Scales size={18} aria-hidden />{tx.fightThis}</>}
                         </button>
@@ -394,8 +392,8 @@ export default function Home() {
                             {appeal.keyPoints.map((p, i) => <li key={i} className="flex items-start gap-2"><Check size={18} className="mt-0.5 shrink-0 text-emerald-700" aria-hidden />{p}</li>)}
                           </ul>
                           <div className="mt-4 flex gap-2">
-                            <button onClick={() => setShowEnglish(true)} className={`rounded-full px-4 py-1.5 text-sm ${showEnglish ? "bg-ink text-white" : "bg-surface"}`}>{tx.englishSend}</button>
-                            <button onClick={() => setShowEnglish(false)} className={`rounded-full px-4 py-1.5 text-sm ${!showEnglish ? "bg-ink text-white" : "bg-surface"}`}>{LANGUAGES[resultLang ?? lang!].nativeName}</button>
+                            <button onClick={() => setShowEnglish(true)} className={`rounded-full px-4 py-1.5 text-sm ring-2 ring-transparent transition hover:ring-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${showEnglish ? "bg-ink text-white" : "bg-surface"}`}>{tx.englishSend}</button>
+                            <button onClick={() => setShowEnglish(false)} className={`rounded-full px-4 py-1.5 text-sm ring-2 ring-transparent transition hover:ring-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${!showEnglish ? "bg-ink text-white" : "bg-surface"}`}>{LANGUAGES[resultLang ?? lang!].nativeName}</button>
                           </div>
                           <pre
                             dir={!showEnglish && resultDir === "rtl" ? "rtl" : "ltr"}
@@ -406,13 +404,13 @@ export default function Home() {
                           <div className="mt-3 flex flex-wrap gap-2">
                             <button
                               onClick={() => { navigator.clipboard.writeText(appeal.letterEnglish); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
-                              className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-strong active:scale-[0.98]"
+                              className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-strong ring-4 ring-transparent transition hover:ring-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]"
                             >
                               {copied ? tx.copied : tx.copyEnglish}
                             </button>
-                            <button onClick={() => downloadPdf(appeal.letterEnglish, `appeal-${c.id}.pdf`)} className="rounded-full bg-surface px-4 py-2 text-sm transition hover:bg-field active:scale-[0.98]">{tx.downloadPdf}</button>
-                            <button onClick={() => window.print()} className="rounded-full bg-surface px-4 py-2 text-sm transition hover:bg-field active:scale-[0.98]">{tx.print}</button>
-                            <button onClick={() => download(showEnglish ? appeal.letterEnglish : appeal.letterTranslated, `appeal-${c.id}${showEnglish ? "" : `-${lang}`}.txt`)} className="rounded-full bg-surface px-4 py-2 text-sm transition hover:bg-field active:scale-[0.98]">{tx.downloadTxt}</button>
+                            <button onClick={() => downloadPdf(appeal.letterEnglish, `appeal-${c.id}.pdf`)} className="rounded-full bg-surface px-4 py-2 text-sm ring-2 ring-transparent transition hover:ring-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]">{tx.downloadPdf}</button>
+                            <button onClick={() => window.print()} className="rounded-full bg-surface px-4 py-2 text-sm ring-2 ring-transparent transition hover:ring-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]">{tx.print}</button>
+                            <button onClick={() => download(showEnglish ? appeal.letterEnglish : appeal.letterTranslated, `appeal-${c.id}${showEnglish ? "" : `-${lang}`}.txt`)} className="rounded-full bg-surface px-4 py-2 text-sm ring-2 ring-transparent transition hover:ring-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]">{tx.downloadTxt}</button>
                           </div>
                           <ol className="mt-4 list-decimal space-y-1 ps-5 text-sm text-ink-soft">
                             {appeal.howToSend.map((s, i) => <li key={i}>{s}</li>)}
@@ -439,7 +437,7 @@ export default function Home() {
             )}
 
             </div>
-            <button onClick={reset} className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-surface p-3 text-ink transition hover:bg-field">
+            <button onClick={reset} className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-surface p-3 text-ink ring-2 ring-transparent transition hover:ring-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
               {rtl ? <ArrowRight size={18} aria-hidden /> : <ArrowLeft size={18} aria-hidden />}{tx.checkAnother}
             </button>
           </section>
