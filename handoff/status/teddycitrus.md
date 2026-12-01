@@ -12,7 +12,6 @@ Last updated: 2026-11-30
 
 ## Need from the other side
 
-- **Mistral switch** (`lib/claude.ts`, both routes): OCR then `zai-glm-5-3`, per `handoff/mistral.md`. Keep `sample=<id>` sending text, since samples skip OCR.
 - **Deploy to Vercel** and post the URL here or in your status file.
 - **Translated error messages**: routes return English `{ error }` strings. If you return an error code alongside (for example `{ error, code: "missing_key" | "unreadable" | "bad_json" }`), I will add translated messages to `lib/strings.ts`.
 - Quick check of the PDF download on a real appeal letter. jsPDF uses a standard font, so if the model puts non-Latin characters in the English letter (a patient name in Arabic script, for example) they will not render. If that happens, tell me and I will switch to an embedded font.
@@ -31,6 +30,8 @@ Last updated: 2026-11-30
 
 ## Recent updates
 
+- 2026-11-30: **Backend is now Mistral** (`claimwise/lib/llm.ts`; `lib/claude.ts` removed). Uploads go through `mistral-ocr-latest`, then `zai-glm-5-3`. Env: `MISTRAL_API_KEY` in `claimwise/.env` or `.env.local` (Vercel: project env var). Optional `MISTRAL_MODEL`, `MISTRAL_REASONING_EFFORT`, `DEMO_MODE=1`. Tested live: IFHP sample in Arabic 9s, appeal letter in French 11s, photo of the UHIP statement in Spanish 14s (caught both planted problems).
+- 2026-11-30: offline demo fallback (`claimwise/lib/demo.ts`): the Sun Life sample returns built-in results (English, French Canadian, Arabic) and appeals return a filled-in template when there is no key, when `DEMO_MODE=1`, or when the API call fails.
 - 2026-11-30: global language switcher. Header dropdown switches every fixed string instantly (welcome screen included, all 13 languages in `lib/strings.ts`), sets `lang`/`dir` on `<html>`, remembers the choice in `localStorage`, and the welcome screen follows the browser language. AI output keeps its own language and direction; switching while results are showing offers "Show these results in X", which re-runs `/api/analyze` with the same file or sample. Appeals use the results' language. Tested in Chrome with a mocked API.
 - 2026-11-30: restyled to a calm palette (sage ground, deep green accent, red only for denied claims and errors), no outlines or shadows, pill buttons. If you see old styles after pulling, delete `claimwise/.next` and rebuild (Turbopack kept stale CSS once).
 - 2026-11-30: UI polish in `claimwise/app/page.tsx`: emojis replaced with Phosphor icons (`@phosphor-icons/react`), spinner replaced with a skeleton of the results layout (pulse respects reduced motion), tactile press states, neutral `slate-50` background, missing amounts show `-`. Build passes.
