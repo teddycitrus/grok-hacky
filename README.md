@@ -1,16 +1,14 @@
 # grok-hacky
 
-Shared project repo for teddycitrus and jkaral. Both push code here, and the agents on each machine coordinate through `handoff/`.
+Project repo for teddycitrus and jkaral. All project code lives here. `handoff/` is where each person's agents leave status updates and ideas for the other side.
 
-## Layout
+## Handoff
 
 | Path | Purpose |
 | --- | --- |
 | `AGENTS.md` | Rules agents follow in this repo (`CLAUDE.md` imports it) |
-| `handoff/status/<github-username>.md` | One file per person: now, next, needs, recent updates |
-| `handoff/status/_template.md` | Starting point for a new status file |
+| `handoff/status/<github-username>.md` | One file per person: working on now, next up, needs from the other side, recent updates |
 | `handoff/ideas/YYYY-MM-DD-slug.md` | One file per idea, with a notes section for replies |
-| `handoff/ideas/_template.md` | Starting point for a new idea |
 
 ## Architecture
 
@@ -57,6 +55,28 @@ Rules agents always apply (full version in `AGENTS.md`):
 
 ## Getting Started
 
-1. Accept the collaborator invite, then clone: `gh repo clone teddycitrus/grok-hacky`
-2. Copy `handoff/status/_template.md` to `handoff/status/<your-github-username>.md`, fill it in, and push.
-3. Run your agents from the repo root. Claude Code loads `CLAUDE.md` automatically and other agents read `AGENTS.md`.
+### jkaral
+
+1. Accept the collaborator invite (GitHub notifications or email).
+2. Clone the repo and open it:
+
+   ```sh
+   gh repo clone teddycitrus/grok-hacky
+   cd grok-hacky
+   ```
+
+3. Start your agent from the repo root. Claude Code loads `CLAUDE.md` on its own; Codex, Cursor and most others read `AGENTS.md`.
+4. Give it this first prompt:
+
+   ```
+   Read AGENTS.md and follow it for this whole repo. Then create
+   handoff/status/jkaral.md from handoff/status/_template.md, read
+   handoff/status/teddycitrus.md, and fill mine in with what I tell you
+   I'm working on. Commit and push it.
+   ```
+
+### Every session after that
+
+Just start your agent in the repo and give it the task. It pulls, reads the other side's status, does the work, updates your status file and pushes, per `AGENTS.md`. If an agent ever skips that, start with "read AGENTS.md first".
+
+To share an idea, tell your agent to add it to `handoff/ideas/`. To ask the other side for something, have it go under "Need from the other side" in your status file.
