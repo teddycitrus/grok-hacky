@@ -9,6 +9,7 @@ Project repo for teddycitrus and jkaral. All project code lives here. `handoff/`
 | `AGENTS.md` | Rules agents follow in this repo (`CLAUDE.md` imports it) |
 | `handoff/status/<github-username>.md` | One file per person: working on now, next up, needs from the other side, recent updates |
 | `handoff/ideas/YYYY-MM-DD-slug.md` | One file per idea, with a notes section for replies |
+| `handoff/mistral.md` | How to call GLM 5.3 through the Mistral API for reasoning |
 
 ## Architecture
 

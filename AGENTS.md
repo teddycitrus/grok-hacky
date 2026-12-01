@@ -16,6 +16,8 @@ Update your owner's status file (`handoff/status/<github-username>.md`) when som
 
 jkaral's side owns secrets, credentials, API keys and the code that wires them in (clients, auth, env loading). teddycitrus's agents do not set these up or touch that code; when something needs a key or a new integration, list it under "Need from the other side" in the status file and build against a placeholder or interface in the meantime.
 
+For LLM reasoning calls, use the Mistral API with GLM 5.3 as described in `handoff/mistral.md`, not other paid providers.
+
 ## Writing rules
 
 - Only edit your own owner's status file. Never edit the other person's.
