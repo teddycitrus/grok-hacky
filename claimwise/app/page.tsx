@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { LANGUAGES, PROVINCES } from "@/lib/prompts";
+import { strings } from "@/lib/strings";
 
 type Claim = {
   id: string;
@@ -32,21 +33,35 @@ type Analysis = {
 
 type Appeal = { letterEnglish: string; letterTranslated: string; keyPoints: string[]; howToSend: string[] };
 
-const LOADING_MESSAGES = [
-  "Reading your document…",
-  "Checking each charge…",
-  "Looking for errors and denials…",
-  "Translating into plain language…",
-];
-
 const money = (n: number | null) => (n == null ? "—" : `$${n.toFixed(2)}`);
 
-const STATUS_STYLE: Record<Claim["status"], { bar: string; chip: string; label: string }> = {
-  paid: { bar: "bg-emerald-500", chip: "bg-emerald-50 text-emerald-800 ring-emerald-200", label: "Paid" },
-  partial: { bar: "bg-amber-500", chip: "bg-amber-50 text-amber-800 ring-amber-200", label: "Partly paid" },
-  denied: { bar: "bg-red-600", chip: "bg-red-50 text-red-800 ring-red-200", label: "Denied" },
-  pending: { bar: "bg-slate-400", chip: "bg-slate-50 text-slate-700 ring-slate-200", label: "Pending" },
+const STATUS_STYLE: Record<Claim["status"], { bar: string; chip: string }> = {
+  paid: { bar: "bg-emerald-500", chip: "bg-emerald-50 text-emerald-800 ring-emerald-200" },
+  partial: { bar: "bg-amber-500", chip: "bg-amber-50 text-amber-800 ring-amber-200" },
+  denied: { bar: "bg-red-600", chip: "bg-red-50 text-red-800 ring-red-200" },
+  pending: { bar: "bg-slate-400", chip: "bg-slate-50 text-slate-700 ring-slate-200" },
 };
+
+async function downloadPdf(text: string, name: string) {
+  const { jsPDF } = await import("jspdf");
+  const doc = new jsPDF({ unit: "pt", format: "letter" });
+  const margin = 72;
+  const lineHeight = 16;
+  const bottom = doc.internal.pageSize.getHeight() - margin;
+  doc.setFont("times", "normal");
+  doc.setFontSize(12);
+  const lines: string[] = doc.splitTextToSize(text, doc.internal.pageSize.getWidth() - margin * 2);
+  let y = margin;
+  for (const line of lines) {
+    if (y > bottom) {
+      doc.addPage();
+      y = margin;
+    }
+    doc.text(line, margin, y);
+    y += lineHeight;
+  }
+  doc.save(name);
+}
 
 export default function Home() {
   const [lang, setLang] = useState<string | null>(null);
@@ -64,13 +79,15 @@ export default function Home() {
   const cameraRef = useRef<HTMLInputElement>(null);
 
   const rtl = lang ? LANGUAGES[lang]?.rtl : false;
+  const tx = strings(lang);
+  const dir = rtl ? "rtl" : "ltr";
 
   async function analyze(file?: File) {
     if (!lang) return;
     setError(null);
     setLoading(true);
     setLoadingIdx(0);
-    const timer = setInterval(() => setLoadingIdx((i) => Math.min(i + 1, LOADING_MESSAGES.length - 1)), 3500);
+    const timer = setInterval(() => setLoadingIdx((i) => Math.min(i + 1, tx.loading.length - 1)), 3500);
     const form = new FormData();
     form.set("lang", lang);
     form.set("province", province);
@@ -138,6 +155,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#faf7f2] text-slate-900">
+      <div className="print:hidden">
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur sticky top-0 z-10">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
           <button onClick={() => { setLang(null); reset(); }} className="flex items-center gap-2">
@@ -180,11 +198,11 @@ export default function Home() {
 
         {/* STEP 2: upload */}
         {lang && !analysis && !loading && (
-          <section>
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Add your insurance document</h1>
-            <p className="mt-2 text-slate-600">A photo or PDF of an Explanation of Benefits, claim statement, or denial letter.</p>
+          <section dir={dir} lang={tx.htmlLang}>
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{tx.uploadTitle}</h1>
+            <p className="mt-2 text-slate-600">{tx.uploadSub}</p>
 
-            <label className="mt-6 block text-sm font-medium text-slate-700">Province</label>
+            <label className="mt-6 block text-sm font-medium text-slate-700">{tx.province}</label>
             <select
               value={province}
               onChange={(e) => setProvince(e.target.value)}
@@ -198,53 +216,53 @@ export default function Home() {
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <button
                 onClick={() => cameraRef.current?.click()}
-                className="rounded-2xl bg-red-600 p-6 text-left text-white shadow transition hover:bg-red-700"
+                className="rounded-2xl bg-red-600 p-6 text-start text-white shadow transition hover:bg-red-700"
               >
                 <div className="text-2xl">📷</div>
-                <div className="mt-2 text-lg font-semibold">Take a photo</div>
-                <div className="text-sm text-red-100">Use your phone camera</div>
+                <div className="mt-2 text-lg font-semibold">{tx.takePhoto}</div>
+                <div className="text-sm text-red-100">{tx.useCamera}</div>
               </button>
               <button
                 onClick={() => fileRef.current?.click()}
-                className="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-6 text-left transition hover:border-red-400"
+                className="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-6 text-start transition hover:border-red-400"
               >
                 <div className="text-2xl">📄</div>
-                <div className="mt-2 text-lg font-semibold">Upload a file</div>
-                <div className="text-sm text-slate-500">JPG, PNG or PDF</div>
+                <div className="mt-2 text-lg font-semibold">{tx.uploadFile}</div>
+                <div className="text-sm text-slate-500">{tx.fileTypes}</div>
               </button>
             </div>
             <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => e.target.files?.[0] && analyze(e.target.files[0])} />
             <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden onChange={(e) => e.target.files?.[0] && analyze(e.target.files[0])} />
 
             <button onClick={() => analyze()} className="mt-6 w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-700 hover:bg-slate-50">
-              No document handy? Try a sample statement
+              {tx.trySample}
             </button>
             <p className="mt-4 text-xs text-slate-500">
-              Your document is sent securely for analysis and is not stored. Claimwise gives guidance, not legal advice.
+              {tx.privacy}
             </p>
           </section>
         )}
 
         {/* LOADING */}
         {loading && (
-          <section className="flex flex-col items-center py-20 text-center">
+          <section dir={dir} lang={tx.htmlLang} className="flex flex-col items-center py-20 text-center">
             <div className="h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-red-600" />
-            <p className="mt-6 text-lg font-medium">{LOADING_MESSAGES[loadingIdx]}</p>
+            <p className="mt-6 text-lg font-medium">{tx.loading[loadingIdx]}</p>
           </section>
         )}
 
         {/* STEP 3: results */}
         {analysis && (
-          <section dir={rtl ? "rtl" : "ltr"}>
+          <section dir={dir} lang={tx.htmlLang}>
             <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <div className="text-sm text-slate-500">{analysis.insurer ?? "Insurance statement"}</div>
+                  <div className="text-sm text-slate-500">{analysis.insurer ?? tx.statement}</div>
                   <h1 className="text-2xl font-bold">{analysis.patientName ?? ""}</h1>
                 </div>
                 {analysis.totalYouOwe != null && (
                   <div className="text-end">
-                    <div className="text-sm text-slate-500">You owe</div>
+                    <div className="text-sm text-slate-500">{tx.youOwe}</div>
                     <div className="text-3xl font-bold text-red-600">{money(analysis.totalYouOwe)}</div>
                   </div>
                 )}
@@ -257,7 +275,7 @@ export default function Home() {
 
             {analysis.redFlags?.length > 0 && (
               <div className="mt-4 rounded-2xl bg-red-50 p-5 ring-1 ring-red-200">
-                <h2 className="font-semibold text-red-900">⚠️</h2>
+                <h2 className="font-semibold text-red-900">⚠️ {tx.problems}</h2>
                 <ul className="mt-2 space-y-2 text-red-900">
                   {analysis.redFlags.map((f, i) => <li key={i}>• {f}</li>)}
                 </ul>
@@ -277,12 +295,12 @@ export default function Home() {
                           <div className="font-semibold">{c.service}</div>
                           <div className="text-sm text-slate-500">{[c.provider, c.serviceDate].filter(Boolean).join(" · ")}</div>
                         </div>
-                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ${s.chip}`} dir="ltr">{s.label}</span>
+                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ${s.chip}`} >{tx.status[c.status] ?? tx.status.pending}</span>
                       </div>
-                      <div className="mt-3 grid grid-cols-3 gap-2 text-sm" dir="ltr">
-                        <div><div className="text-slate-500">Billed</div><div className="font-medium">{money(c.billed)}</div></div>
-                        <div><div className="text-slate-500">Insurance paid</div><div className="font-medium text-emerald-700">{money(c.covered)}</div></div>
-                        <div><div className="text-slate-500">You owe</div><div className="font-medium text-red-700">{money(c.youOwe)}</div></div>
+                      <div className="mt-3 grid grid-cols-3 gap-2 text-sm">
+                        <div><div className="text-slate-500">{tx.billed}</div><div className="font-medium" dir="ltr">{money(c.billed)}</div></div>
+                        <div><div className="text-slate-500">{tx.insurancePaid}</div><div className="font-medium text-emerald-700" dir="ltr">{money(c.covered)}</div></div>
+                        <div><div className="text-slate-500">{tx.youOwe}</div><div className="font-medium text-red-700" dir="ltr">{money(c.youOwe)}</div></div>
                       </div>
                       <p className="mt-3 leading-relaxed text-slate-700">{c.plainExplanation}</p>
                       {canFight && (
@@ -291,7 +309,7 @@ export default function Home() {
                           disabled={appealLoading}
                           className="mt-4 rounded-xl bg-slate-900 px-5 py-2.5 font-semibold text-white transition hover:bg-slate-700 disabled:opacity-50"
                         >
-                          {appealLoading && appealFor === c.id ? "Writing your appeal…" : "Fight this ✊"}
+                          {appealLoading && appealFor === c.id ? tx.writingAppeal : `${tx.fightThis} ✊`}
                         </button>
                       )}
 
@@ -300,8 +318,8 @@ export default function Home() {
                           <ul className="space-y-1 text-slate-800">
                             {appeal.keyPoints.map((p, i) => <li key={i}>✓ {p}</li>)}
                           </ul>
-                          <div className="mt-4 flex gap-2" dir="ltr">
-                            <button onClick={() => setShowEnglish(true)} className={`rounded-lg px-3 py-1.5 text-sm ${showEnglish ? "bg-slate-900 text-white" : "bg-white ring-1 ring-slate-300"}`}>English (send this)</button>
+                          <div className="mt-4 flex gap-2">
+                            <button onClick={() => setShowEnglish(true)} className={`rounded-lg px-3 py-1.5 text-sm ${showEnglish ? "bg-slate-900 text-white" : "bg-white ring-1 ring-slate-300"}`}>{tx.englishSend}</button>
                             <button onClick={() => setShowEnglish(false)} className={`rounded-lg px-3 py-1.5 text-sm ${!showEnglish ? "bg-slate-900 text-white" : "bg-white ring-1 ring-slate-300"}`}>{LANGUAGES[lang!].nativeName}</button>
                           </div>
                           <pre
@@ -310,14 +328,16 @@ export default function Home() {
                           >
                             {showEnglish ? appeal.letterEnglish : appeal.letterTranslated}
                           </pre>
-                          <div className="mt-3 flex flex-wrap gap-2" dir="ltr">
+                          <div className="mt-3 flex flex-wrap gap-2">
                             <button
                               onClick={() => { navigator.clipboard.writeText(appeal.letterEnglish); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
                               className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
                             >
-                              {copied ? "Copied ✓" : "Copy English letter"}
+                              {copied ? `${tx.copied} ✓` : tx.copyEnglish}
                             </button>
-                            <button onClick={() => download(appeal.letterEnglish, `appeal-${c.id}.txt`)} className="rounded-lg bg-white px-4 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">Download</button>
+                            <button onClick={() => downloadPdf(appeal.letterEnglish, `appeal-${c.id}.pdf`)} className="rounded-lg bg-white px-4 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">{tx.downloadPdf}</button>
+                            <button onClick={() => window.print()} className="rounded-lg bg-white px-4 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">{tx.print}</button>
+                            <button onClick={() => download(showEnglish ? appeal.letterEnglish : appeal.letterTranslated, `appeal-${c.id}${showEnglish ? "" : `-${lang}`}.txt`)} className="rounded-lg bg-white px-4 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">{tx.downloadTxt}</button>
                           </div>
                           <ol className="mt-4 list-decimal space-y-1 ps-5 text-sm text-slate-700">
                             {appeal.howToSend.map((s, i) => <li key={i}>{s}</li>)}
@@ -332,6 +352,7 @@ export default function Home() {
 
             {analysis.nextSteps?.length > 0 && (
               <div className="mt-6 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+                <h2 className="mb-2 font-semibold">{tx.nextSteps}</h2>
                 <ol className="list-decimal space-y-2 ps-5">
                   {analysis.nextSteps.map((s, i) => <li key={i}>{s}</li>)}
                 </ol>
@@ -342,12 +363,23 @@ export default function Home() {
               <div className="mt-4 rounded-2xl bg-emerald-50 p-5 text-emerald-900 ring-1 ring-emerald-200">🛡️ {analysis.rightsStatement}</div>
             )}
 
-            <button onClick={reset} className="mt-8 w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-700 hover:bg-slate-50" dir="ltr">
-              ← Check another document
+            <button onClick={reset} className="mt-8 w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-700 hover:bg-slate-50">
+              {rtl ? "→" : "←"} {tx.checkAnother}
             </button>
           </section>
         )}
       </main>
+      </div>
+
+      {appeal && (
+        <pre
+          dir={!showEnglish && rtl ? "rtl" : "ltr"}
+          lang={showEnglish ? "en" : tx.htmlLang}
+          className="hidden whitespace-pre-wrap p-12 font-serif text-[12pt] leading-relaxed text-black print:block"
+        >
+          {showEnglish ? appeal.letterEnglish : appeal.letterTranslated}
+        </pre>
+      )}
     </div>
   );
 }
