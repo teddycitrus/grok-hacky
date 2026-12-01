@@ -28,8 +28,8 @@ Point at the colour coding: paid, partly paid, denied.
 Scroll to "Possible problems".
 "Here's what Amrit would never have caught. Two physio visits on October 10th, both rejected as duplicates, so neither got paid. If one was a duplicate, the other should still be covered, like the assessment a week earlier. And her psychologist session, $225, rejected as 'practitioner not recognized', for a registered psychologist. Both are appealable, and her statement gives her 90 days to ask for a review."
 
-**2:00 to 2:35. Fight this.**
-Tap "Fight this" on the psychologist line.
+**2:00 to 2:35. Appeal this claim.**
+Tap "Appeal this claim" on the psychologist line.
 "This is where it stops being a chatbot. One tap, and the agent writes a formal appeal letter in English, addressed to Sun Life, with her member ID and claim number pulled from the document. Beside it is a full translation, so she knows exactly what she is signing. Anything the document doesn't say, like her address, is left as a placeholder. We never make things up."
 Show the key points and how-to-send steps.
 
@@ -91,10 +91,10 @@ Do not cite a figure unless it is sourced. If needed: number of newcomers arrivi
 ## 4. Demo-day checklist
 
 - [ ] Deployed URL works on venue wifi and on phone data; URL written down and in a QR code.
-- [ ] Backup screen recording of the full flow (sample, Arabic, French Canadian, Fight this, Download PDF) saved locally, not only in the cloud.
+- [ ] Backup screen recording of the full flow (sample, Arabic, French Canadian, Appeal this claim, Download PDF) saved locally, not only in the cloud.
 - [ ] Sample flow tested end to end in 3 languages: Arabic (RTL), French Canadian, Punjabi.
 - [ ] Both red flags appear in each run: the two same-day physio visits (code 47) and the psychologist (code 112).
-- [ ] "Fight this" letter has member ID and claim number filled in, placeholders where info is missing.
+- [ ] "Appeal this claim" letter has member ID and claim number filled in, placeholders where info is missing.
 - [ ] Download PDF and Print both work on the demo device.
 - [ ] Phone charged, screen mirroring tested, do-not-disturb on, brightness up, font size large enough to read from the back.
 - [ ] Pre-loaded tabs for Arabic and French Canadian results in case live calls are slow.

@@ -13,7 +13,7 @@ The user:
 1. Picks their language and province.
 2. Takes a photo of, or uploads, an insurance document: an Explanation of Benefits (EOB), claim statement, or denial letter.
 3. Gets every claim line explained in plain language in their language, colour-coded (paid / partly paid / denied), with red flags (duplicate charges, likely billing errors, wrongly denied services), next steps, and a reminder of their right to appeal.
-4. Taps **"Fight this"** on any denied or underpaid line and gets a formal English appeal letter to send to the insurer, a full translation of that letter so they know what they are signing, the key arguments, and how to send it.
+4. Taps **"Appeal this claim"** on any denied or underpaid line and gets a formal English appeal letter to send to the insurer, a full translation of that letter so they know what they are signing, the key arguments, and how to send it.
 
 ## Why
 
@@ -58,7 +58,7 @@ flowchart LR
 ### Request flow
 
 1. **Analyze.** `page.tsx` sends `FormData { file | sample=<id>, lang, province }` to `POST /api/analyze`. The route sends Claude the document (as an `image` or `document` block; `sample=<id>` uses that entry of `SAMPLES` text instead, `sample=1` maps to `sunlife`, unknown id returns 400) plus `analyzePrompt(lang, province)`. Claude returns one JSON object, which `parseJson` pulls out of the reply. The route returns it unchanged.
-2. **Appeal.** "Fight this" sends `{ lang, province, claim, insurer, patientName, memberId }` to `POST /api/appeal`. The route sends Claude `appealPrompt(lang, province)` plus the claim and returns the parsed JSON.
+2. **Appeal.** "Appeal this claim" sends `{ lang, province, claim, insurer, patientName, memberId }` to `POST /api/appeal`. The route sends Claude `appealPrompt(lang, province)` plus the claim and returns the parsed JSON.
 3. **Errors.** Routes return `{ error: string }` with a 4xx/5xx status; the page shows it in a red banner.
 
 ### Data contracts
