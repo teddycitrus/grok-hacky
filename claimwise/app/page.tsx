@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { LANGUAGES, PROVINCES, SAMPLES } from "@/lib/prompts";
 import { strings } from "@/lib/strings";
+import { ArrowLeft, ArrowRight, Camera, Check, Clock, FileArrowUp, Scales, ShieldCheck, Warning } from "@phosphor-icons/react";
 
 type Claim = {
   id: string;
@@ -33,7 +34,7 @@ type Analysis = {
 
 type Appeal = { letterEnglish: string; letterTranslated: string; keyPoints: string[]; howToSend: string[] };
 
-const money = (n: number | null) => (n == null ? "—" : `$${n.toFixed(2)}`);
+const money = (n: number | null) => (n == null ? "-" : `$${n.toFixed(2)}`);
 
 const STATUS_STYLE: Record<Claim["status"], { bar: string; chip: string }> = {
   paid: { bar: "bg-emerald-500", chip: "bg-emerald-50 text-emerald-800 ring-emerald-200" },
@@ -154,7 +155,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-[#faf7f2] text-slate-900">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <div className="print:hidden">
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur sticky top-0 z-10">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
@@ -216,17 +217,17 @@ export default function Home() {
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <button
                 onClick={() => cameraRef.current?.click()}
-                className="rounded-2xl bg-red-600 p-6 text-start text-white shadow transition hover:bg-red-700"
+                className="rounded-2xl bg-red-600 p-6 text-start text-white shadow transition hover:bg-red-700 active:scale-[0.98]"
               >
-                <div className="text-2xl">📷</div>
+                <Camera size={32} weight="regular" aria-hidden />
                 <div className="mt-2 text-lg font-semibold">{tx.takePhoto}</div>
                 <div className="text-sm text-red-100">{tx.useCamera}</div>
               </button>
               <button
                 onClick={() => fileRef.current?.click()}
-                className="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-6 text-start transition hover:border-red-400"
+                className="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-6 text-start transition hover:border-red-400 active:scale-[0.98]"
               >
-                <div className="text-2xl">📄</div>
+                <FileArrowUp size={32} weight="regular" className="text-slate-700" aria-hidden />
                 <div className="mt-2 text-lg font-semibold">{tx.uploadFile}</div>
                 <div className="text-sm text-slate-500">{tx.fileTypes}</div>
               </button>
@@ -252,9 +253,29 @@ export default function Home() {
 
         {/* LOADING */}
         {loading && (
-          <section dir={dir} lang={tx.htmlLang} className="flex flex-col items-center py-20 text-center">
-            <div className="h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-red-600" />
-            <p className="mt-6 text-lg font-medium">{tx.loading[loadingIdx]}</p>
+          <section dir={dir} lang={tx.htmlLang} className="flex flex-col items-center py-10 text-center">
+            <p className="text-lg font-medium" aria-live="polite">{tx.loading[loadingIdx]}</p>
+            <div className="mt-6 w-full space-y-3 text-start" aria-hidden>
+              <div className="rounded-2xl bg-white p-6 ring-1 ring-slate-200 motion-safe:animate-pulse">
+                <div className="h-3 w-24 rounded bg-slate-200" />
+                <div className="mt-3 h-6 w-48 rounded bg-slate-200" />
+                <div className="mt-5 h-3 w-full rounded bg-slate-100" />
+                <div className="mt-2 h-3 w-4/5 rounded bg-slate-100" />
+              </div>
+              {[0, 1].map((i) => (
+                <div key={i} className="overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 motion-safe:animate-pulse">
+                  <div className="h-1.5 bg-slate-200" />
+                  <div className="p-5">
+                    <div className="h-4 w-40 rounded bg-slate-200" />
+                    <div className="mt-4 grid grid-cols-3 gap-2">
+                      <div className="h-8 rounded bg-slate-100" />
+                      <div className="h-8 rounded bg-slate-100" />
+                      <div className="h-8 rounded bg-slate-100" />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </section>
         )}
 
@@ -276,13 +297,13 @@ export default function Home() {
               </div>
               <p className="mt-4 text-lg leading-relaxed">{analysis.summary}</p>
               {analysis.appealDeadline && (
-                <div className="mt-4 rounded-lg bg-amber-50 p-3 text-amber-900 ring-1 ring-amber-200">⏰ {analysis.appealDeadline}</div>
+                <div className="mt-4 rounded-lg bg-amber-50 p-3 text-amber-900 ring-1 ring-amber-200 flex items-start gap-2"><Clock size={20} className="mt-0.5 shrink-0" aria-hidden />{analysis.appealDeadline}</div>
               )}
             </div>
 
             {analysis.redFlags?.length > 0 && (
               <div className="mt-4 rounded-2xl bg-red-50 p-5 ring-1 ring-red-200">
-                <h2 className="font-semibold text-red-900">⚠️ {tx.problems}</h2>
+                <h2 className="flex items-center gap-2 font-semibold text-red-900"><Warning size={20} aria-hidden />{tx.problems}</h2>
                 <ul className="mt-2 space-y-2 text-red-900">
                   {analysis.redFlags.map((f, i) => <li key={i}>• {f}</li>)}
                 </ul>
@@ -314,16 +335,16 @@ export default function Home() {
                         <button
                           onClick={() => fight(c)}
                           disabled={appealLoading}
-                          className="mt-4 rounded-xl bg-slate-900 px-5 py-2.5 font-semibold text-white transition hover:bg-slate-700 disabled:opacity-50"
+                          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 font-semibold text-white transition hover:bg-slate-700 active:scale-[0.98] disabled:opacity-50"
                         >
-                          {appealLoading && appealFor === c.id ? tx.writingAppeal : `${tx.fightThis} ✊`}
+                          {appealLoading && appealFor === c.id ? tx.writingAppeal : <><Scales size={18} aria-hidden />{tx.fightThis}</>}
                         </button>
                       )}
 
                       {appealFor === c.id && appeal && (
                         <div className="mt-5 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200">
                           <ul className="space-y-1 text-slate-800">
-                            {appeal.keyPoints.map((p, i) => <li key={i}>✓ {p}</li>)}
+                            {appeal.keyPoints.map((p, i) => <li key={i} className="flex items-start gap-2"><Check size={18} className="mt-0.5 shrink-0 text-emerald-700" aria-hidden />{p}</li>)}
                           </ul>
                           <div className="mt-4 flex gap-2">
                             <button onClick={() => setShowEnglish(true)} className={`rounded-lg px-3 py-1.5 text-sm ${showEnglish ? "bg-slate-900 text-white" : "bg-white ring-1 ring-slate-300"}`}>{tx.englishSend}</button>
@@ -338,9 +359,9 @@ export default function Home() {
                           <div className="mt-3 flex flex-wrap gap-2">
                             <button
                               onClick={() => { navigator.clipboard.writeText(appeal.letterEnglish); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
-                              className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
+                              className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 active:scale-[0.98]"
                             >
-                              {copied ? `${tx.copied} ✓` : tx.copyEnglish}
+                              {copied ? tx.copied : tx.copyEnglish}
                             </button>
                             <button onClick={() => downloadPdf(appeal.letterEnglish, `appeal-${c.id}.pdf`)} className="rounded-lg bg-white px-4 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">{tx.downloadPdf}</button>
                             <button onClick={() => window.print()} className="rounded-lg bg-white px-4 py-2 text-sm ring-1 ring-slate-300 hover:bg-slate-50">{tx.print}</button>
@@ -367,11 +388,11 @@ export default function Home() {
             )}
 
             {analysis.rightsStatement && (
-              <div className="mt-4 rounded-2xl bg-emerald-50 p-5 text-emerald-900 ring-1 ring-emerald-200">🛡️ {analysis.rightsStatement}</div>
+              <div className="mt-4 rounded-2xl bg-emerald-50 p-5 text-emerald-900 ring-1 ring-emerald-200 flex items-start gap-2"><ShieldCheck size={22} className="mt-0.5 shrink-0" aria-hidden />{analysis.rightsStatement}</div>
             )}
 
-            <button onClick={reset} className="mt-8 w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-700 hover:bg-slate-50">
-              {rtl ? "→" : "←"} {tx.checkAnother}
+            <button onClick={reset} className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white p-3 text-slate-700 hover:bg-slate-50">
+              {rtl ? <ArrowRight size={18} aria-hidden /> : <ArrowLeft size={18} aria-hidden />}{tx.checkAnother}
             </button>
           </section>
         )}
