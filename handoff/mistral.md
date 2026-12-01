@@ -75,6 +75,15 @@ For multi-turn conversations, append the full assistant message, thinking chunks
 
 When streaming (`stream: true`), the early deltas are lists with thinking chunks, and later ones are plain answer text. The stream ends with `data: [DONE]`.
 
+## Claimwise
+
+`claimwise/lib/claude.ts` currently calls the Anthropic API, and the analyze route sends the uploaded image or PDF straight to the model. The docs list no image or PDF input for `zai-glm-5-3`, so a direct swap will lose document reading. Two options to test:
+
+1. Run the upload through Mistral OCR first ($2 to $4 per 1000 pages), then send the extracted text to `zai-glm-5-3`.
+2. Send the document to a model the docs describe as multimodal, `zai-glm-5-3-flash` or DeepSeek V4.1 Flash. These are cheaper but less capable for the reasoning step.
+
+Option 1 keeps the strongest model on the reasoning. Translation and appeal letters are text only and can move to `zai-glm-5-3` directly.
+
 ## Gotchas
 
 - The docs do not claim OpenAI SDK compatibility. Even if pointing the `openai` client at `https://api.mistral.ai/v1` works for plain chat, it will not parse thinking chunks. Use the `mistralai` SDK.
