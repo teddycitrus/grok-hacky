@@ -7,6 +7,7 @@
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
+[![MIT License][license-shield]][license-url]
 
 </div>
 
@@ -274,7 +275,7 @@ This repo is worked on by teddycitrus and jkaral. Follow `AGENTS.md`: claim work
 <!-- LICENSE -->
 ## License
 
-No license has been chosen yet. All rights reserved.
+Distributed under the MIT License. See `LICENSE` for more information.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -294,6 +295,8 @@ Project Link: [https://github.com/teddycitrus/grok-hacky](https://github.com/ted
 [stars-url]: https://github.com/teddycitrus/grok-hacky/stargazers
 [issues-shield]: https://img.shields.io/github/issues/teddycitrus/grok-hacky.svg?style=for-the-badge&cacheSeconds=60
 [issues-url]: https://github.com/teddycitrus/grok-hacky/issues
+[license-shield]: https://img.shields.io/github/license/teddycitrus/grok-hacky.svg?style=for-the-badge&cacheSeconds=60
+[license-url]: https://github.com/teddycitrus/grok-hacky/blob/main/LICENSE
 
 [Next.js-badge]: https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
 [Next-url]: https://nextjs.org/
