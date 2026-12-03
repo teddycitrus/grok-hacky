@@ -7,20 +7,22 @@ Health insurance help for newcomers to Canada. Upload a claim statement or denia
 ```sh
 cd claimwise
 npm install
-echo "ANTHROPIC_API_KEY=sk-ant-..." > .env.local   # never commit this
+echo "MISTRAL_API_KEY=..." > .env.local   # never commit this
 npx next dev -p 3100
 ```
 
-Open http://localhost:3100, pick a language, and click "Try a sample statement" to demo without a real document.
+Open http://localhost:3100, pick a language, and click "Try a sample statement" to demo without a real document. The Sun Life sample and appeal letters work without a key (a built-in result and a template letter); set `DEMO_MODE=1` to force that path.
 
 ## How it works
 
 - `app/page.tsx`: single client page with three steps: language, upload, results (with a "Fight this" appeal per denied claim).
-- `app/api/analyze/route.ts`: sends the photo/PDF (or the built-in sample) to Claude and gets back structured claims plus plain-language explanations in the chosen language.
+- `app/api/analyze/route.ts`: runs the photo/PDF through Mistral OCR (or uses a built-in sample), sends the text to the reasoning model, and gets back structured claims plus plain-language explanations in the chosen language.
 - `app/api/appeal/route.ts`: writes an English appeal letter plus a full translation and sending steps.
 - `lib/prompts.ts`: languages, provinces, all prompts, and the sample statement.
-- `lib/claude.ts`: Anthropic client. Model defaults to `claude-sonnet-5-5`; override with the `CLAUDE_MODEL` env var.
+- `lib/llm.ts`: Mistral API client for OCR and reasoning. Reads `MISTRAL_API_KEY`; the model defaults to `zai-glm-5-3` (`MISTRAL_MODEL`), OCR to `mistral-ocr-latest` (`MISTRAL_OCR_MODEL`), and reasoning effort to `high` (`MISTRAL_REASONING_EFFORT`).
+- `lib/demo.ts`: built-in sample results and the template appeal letter used without a key.
+- `lib/strings.ts`: UI text for every language.
 
 Languages: French Canadian, Punjabi, Hindi, Mandarin, Cantonese, Tagalog, Arabic, Spanish, Tamil, Urdu, Ukrainian, Vietnamese, English.
 
-No database: results live in the browser for the session, and uploaded documents are not stored.
+Uploads are photos (JPG, PNG, WebP, GIF) or PDFs up to 10 MB. No database: results live in the browser for the session, and uploaded documents are not stored.

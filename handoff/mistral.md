@@ -91,7 +91,7 @@ Neither GLM model documents image or PDF input, and Mistral's vision docs list n
 
 ## Claimwise
 
-`claimwise/lib/claude.ts` calls the Anthropic API today, and `/api/analyze` sends the uploaded image or PDF straight to the model. Recommended switch:
+Done (commit `8753b3c`): `claimwise/lib/llm.ts` replaced the Anthropic client. What it does:
 
 1. `/api/analyze`: OCR the upload with `mistral-ocr-latest`, then send the text plus `analyzePrompt` to `zai-glm-5-3`, the same way the sample path already sends `SAMPLE_EOB` as text.
 2. `/api/appeal`: text only, so call `zai-glm-5-3` directly.
